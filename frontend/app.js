@@ -10,6 +10,11 @@ const heartFields = document.querySelector("#heartFields");
 const heartForm = document.querySelector("#heartForm");
 const heartResult = document.querySelector("#heartResult");
 const loadExample = document.querySelector("#loadExample");
+const API_BASE_URL = (window.APP_CONFIG?.API_BASE_URL || "").replace(/\/$/, "");
+
+function apiUrl(path) {
+  return `${API_BASE_URL}${path}`;
+}
 
 const exampleHeartRecord = {
   age: 52,
@@ -38,7 +43,7 @@ tabs.forEach((tab) => {
 
 async function refreshHealth() {
   try {
-    const response = await fetch("/api/health");
+    const response = await fetch(apiUrl("/api/health"));
     const data = await response.json();
     const heart = data.models.heart ? "Heart ready" : "Heart untrained";
     const xray = data.models.pneumonia ? "X-ray ready" : "X-ray untrained";
@@ -49,7 +54,7 @@ async function refreshHealth() {
 }
 
 async function loadHeartFields() {
-  const response = await fetch("/api/metadata/heart-fields");
+  const response = await fetch(apiUrl("/api/metadata/heart-fields"));
   const data = await response.json();
   heartFields.innerHTML = data.fields.map(renderField).join("");
 }
@@ -85,7 +90,7 @@ xrayForm.addEventListener("submit", async (event) => {
   renderMessage(xrayResult, "Analyzing X-ray...");
 
   try {
-    const response = await fetch("/api/predict/pneumonia", { method: "POST", body: formData });
+    const response = await fetch(apiUrl("/api/predict/pneumonia"), { method: "POST", body: formData });
     const data = await parseResponse(response);
     renderPrediction(xrayResult, data, data.probabilities?.pneumonia ?? data.confidence);
   } catch (error) {
@@ -109,7 +114,7 @@ heartForm.addEventListener("submit", async (event) => {
   renderMessage(heartResult, "Calculating risk...");
 
   try {
-    const response = await fetch("/api/predict/heart", {
+    const response = await fetch(apiUrl("/api/predict/heart"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

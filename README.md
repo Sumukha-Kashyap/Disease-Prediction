@@ -85,6 +85,29 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
+## Deploy Frontend on Vercel
+
+Vercel is best used for the static practitioner UI. Keep the TensorFlow/FastAPI backend on a Python-friendly host such as Render, Railway, Hugging Face Spaces, AWS, Azure, or GCP.
+
+1. Push this repository to GitHub.
+2. In Vercel, import the GitHub repository.
+3. Keep the default root directory as the repository root.
+4. Vercel will run:
+
+```bash
+npm run build
+```
+
+5. Set the Vercel environment variable `API_BASE_URL` to your deployed backend URL, for example:
+
+```text
+https://your-disease-api.onrender.com
+```
+
+6. Redeploy the Vercel project.
+
+For local development, `frontend/config.js` leaves `API_BASE_URL` empty, so the UI calls the same-origin FastAPI routes at `/api/...`.
+
 ## API Endpoints
 
 - `GET /api/health`: service and model status.
