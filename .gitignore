@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+uploads/
+.pytest_cache/
+chest_xray/

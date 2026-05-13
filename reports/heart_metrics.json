@@ -1,0 +1,118 @@
+{
+  "selected_model": "logistic_regression",
+  "rows_after_cleaning": 302,
+  "class_balance": {
+    "1": 164,
+    "0": 138
+  },
+  "cross_validation": {
+    "logistic_regression": {
+      "mean_roc_auc": 0.9125,
+      "std_roc_auc": 0.0362
+    },
+    "random_forest": {
+      "mean_roc_auc": 0.9088,
+      "std_roc_auc": 0.0479
+    },
+    "gradient_boosting": {
+      "mean_roc_auc": 0.8884,
+      "std_roc_auc": 0.0357
+    }
+  },
+  "test": {
+    "accuracy": 0.7869,
+    "f1": 0.806,
+    "roc_auc": 0.8734,
+    "confusion_matrix": [
+      [
+        21,
+        7
+      ],
+      [
+        6,
+        27
+      ]
+    ],
+    "classification_report": {
+      "0": {
+        "precision": 0.7777777777777778,
+        "recall": 0.75,
+        "f1-score": 0.7636363636363637,
+        "support": 28.0
+      },
+      "1": {
+        "precision": 0.7941176470588235,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.8059701492537313,
+        "support": 33.0
+      },
+      "accuracy": 0.7868852459016393,
+      "macro avg": {
+        "precision": 0.7859477124183006,
+        "recall": 0.7840909090909092,
+        "f1-score": 0.7848032564450476,
+        "support": 61.0
+      },
+      "weighted avg": {
+        "precision": 0.7866173791921139,
+        "recall": 0.7868852459016393,
+        "f1-score": 0.7865382476588741,
+        "support": 61.0
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "cp",
+      "importance": 0.967587
+    },
+    {
+      "feature": "sex",
+      "importance": 0.896944
+    },
+    {
+      "feature": "thalach",
+      "importance": 0.822211
+    },
+    {
+      "feature": "ca",
+      "importance": 0.755368
+    },
+    {
+      "feature": "thal",
+      "importance": 0.513597
+    },
+    {
+      "feature": "exang",
+      "importance": 0.494125
+    },
+    {
+      "feature": "oldpeak",
+      "importance": 0.395795
+    },
+    {
+      "feature": "trestbps",
+      "importance": 0.353652
+    },
+    {
+      "feature": "slope",
+      "importance": 0.318719
+    },
+    {
+      "feature": "chol",
+      "importance": 0.280049
+    },
+    {
+      "feature": "restecg",
+      "importance": 0.220224
+    },
+    {
+      "feature": "fbs",
+      "importance": 0.108931
+    },
+    {
+      "feature": "age",
+      "importance": 0.074642
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "threshold": 0.8,
+  "target_specificity": 0.84,
+  "image_size": 128,
+  "architecture": "efficientnet",
+  "input_scale": "raw_0_255_rgb",
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA"
+  ]
+}

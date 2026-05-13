@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardio-Pulmonary AI Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Clinical Decision Support</p>
+        <h1>Cardio-Pulmonary AI Console</h1>
+      </div>
+      <div class="status" id="modelStatus">Checking models...</div>
+    </header>
+
+    <main>
+      <section class="workspace">
+        <nav class="tabs" aria-label="Prediction tools">
+          <button class="tab active" data-panel="xrayPanel">Chest X-ray</button>
+          <button class="tab" data-panel="heartPanel">Heart Risk</button>
+        </nav>
+
+        <section class="panel active" id="xrayPanel">
+          <div class="panel-header">
+            <div>
+              <h2>Pneumonia Detection</h2>
+              <p>Upload a frontal chest X-ray image for a binary pneumonia screening prediction.</p>
+            </div>
+          </div>
+
+          <form class="xray-layout" id="xrayForm">
+            <label class="dropzone" for="xrayFile">
+              <input id="xrayFile" type="file" accept="image/png,image/jpeg" />
+              <span class="upload-icon">+</span>
+              <strong>Select chest X-ray</strong>
+              <small>JPEG or PNG, up to 8 MB</small>
+              <img id="xrayPreview" alt="" />
+            </label>
+            <aside class="result-pane">
+              <button type="submit" class="primary">Run X-ray Prediction</button>
+              <div id="xrayResult" class="result empty">No image analyzed yet.</div>
+            </aside>
+          </form>
+        </section>
+
+        <section class="panel" id="heartPanel">
+          <div class="panel-header">
+            <div>
+              <h2>Heart Disease Prediction</h2>
+              <p>Enter patient parameters from the structured heart dataset schema.</p>
+            </div>
+          </div>
+
+          <form id="heartForm">
+            <div class="form-grid" id="heartFields"></div>
+            <div class="form-actions">
+              <button type="button" class="secondary" id="loadExample">Load Example</button>
+              <button type="submit" class="primary">Run Heart Prediction</button>
+            </div>
+          </form>
+          <div id="heartResult" class="result empty">No patient record analyzed yet.</div>
+        </section>
+      </section>
+
+      <section class="clinical-note">
+        <strong>Clinical disclaimer</strong>
+        <span>This prototype supports triage and education only. It is not a diagnosis and must be reviewed with clinical findings, image quality, and local protocols.</span>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

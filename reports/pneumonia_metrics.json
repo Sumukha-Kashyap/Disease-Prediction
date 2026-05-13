@@ -1,0 +1,113 @@
+{
+  "dataset_root": "chest_xray",
+  "class_names": [
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "train_counts": {
+    "NORMAL": 1341,
+    "PNEUMONIA": 3875
+  },
+  "image_size": 128,
+  "architecture": "efficientnet",
+  "target_specificity": 0.9,
+  "history": {
+    "accuracy": [
+      0.8416411280632019,
+      0.8958972096443176
+    ],
+    "auc": [
+      0.933463454246521,
+      0.9675573110580444
+    ],
+    "loss": [
+      0.345755010843277,
+      0.23898397386074066
+    ],
+    "precision": [
+      0.9538553357124329,
+      0.9679775238037109
+    ],
+    "recall": [
+      0.8268387317657471,
+      0.8892903327941895
+    ],
+    "val_accuracy": [
+      0.9375,
+      0.9375
+    ],
+    "val_auc": [
+      0.984375,
+      1.0
+    ],
+    "val_loss": [
+      0.23693251609802246,
+      0.20516742765903473
+    ],
+    "val_precision": [
+      0.8888888955116272,
+      0.8888888955116272
+    ],
+    "val_recall": [
+      1.0,
+      1.0
+    ]
+  },
+  "calibration": {
+    "threshold": 0.878652,
+    "accuracy": 0.8,
+    "f1": 0.821727,
+    "precision": 0.921875,
+    "recall": 0.741206,
+    "specificity": 0.896694,
+    "roc_auc": 0.912797,
+    "confusion_matrix": [
+      [
+        217,
+        25
+      ],
+      [
+        103,
+        295
+      ]
+    ]
+  },
+  "test": {
+    "threshold": 0.878652,
+    "accuracy": 0.799679,
+    "f1": 0.822695,
+    "precision": 0.920635,
+    "recall": 0.74359,
+    "specificity": 0.893162,
+    "roc_auc": 0.910213,
+    "confusion_matrix": [
+      [
+        209,
+        25
+      ],
+      [
+        100,
+        290
+      ]
+    ]
+  },
+  "selected_operating_point": {
+    "threshold": 0.8,
+    "accuracy": 0.822,
+    "precision": 0.895,
+    "recall": 0.81,
+    "specificity": 0.842,
+    "false_positives": 37,
+    "false_negatives": 74,
+    "confusion_matrix": [
+      [
+        197,
+        37
+      ],
+      [
+        74,
+        316
+      ]
+    ]
+  }
+}
