@@ -1,120 +1,142 @@
-# Unified Cardio-Pulmonary AI Screening System
+# MediVision AI — Comprehensive AI Disease Screening & Decision Support System
 
-This project integrates two local datasets into one clinical decision-support web app:
+MediVision AI is a multi-disease clinical decision-support application integrating machine learning classifiers into an end-to-end patient screening platform:
 
-- `chest_xray/`: labeled X-ray images for Pneumonia vs Normal classification.
-- `heart.csv`: structured patient features for heart disease prediction.
+$$\text{Patient Onboarding} \longrightarrow \text{Disease Selection Hub} \longrightarrow \text{ML Inference} \longrightarrow \text{Human-Readable Report (Zero Raw JSON)} \longrightarrow \text{Print / A4 PDF}$$
 
-The system is organized as a production-oriented FastAPI backend with a static responsive practitioner UI, independent model services, reproducible training scripts, metrics exports, and clear clinical disclaimers.
+---
 
-## Architecture
+## Features & Capabilities
 
-```mermaid
-flowchart LR
-  UI["Practitioner Web UI"] --> API["FastAPI API Layer"]
-  API --> XraySvc["Pneumonia Inference Service"]
-  API --> HeartSvc["Heart Risk Inference Service"]
-  XraySvc --> XrayModel["TensorFlow X-ray Model"]
-  HeartSvc --> HeartModel["scikit-learn Heart Pipeline"]
-  TrainX["scripts/train_xray.py"] --> XrayModel
-  TrainH["scripts/train_heart.py"] --> HeartModel
-  TrainX --> Reports["reports/metrics"]
-  TrainH --> Reports
+- **Personalized Patient Onboarding**: Begins with demographic intake (Name, Age with validation, Biological Sex / Gender) with active session persistence.
+- **Smart Demographic Auto-Population**: Automatically prefills demographic values into Heart and Kidney screening forms.
+- **Multi-Disease Clinical Models**:
+  - **Cardiovascular Health (Heart Disease)**: 13 multi-parametric clinical indicators evaluated via an ensemble classification pipeline (`models/heart_model.joblib`).
+  - **Pulmonary Health (Pneumonia)**: Chest Radiograph (X-ray) classification using a Deep Convolutional Neural Network (`models/pneumonia_model.keras`).
+  - **Renal & Kidney Health (Kidney Disease)**: 12 renal biomarkers and metabolic indicators evaluated via a Random Forest model (`models/kidney_model.joblib`).
+- **Human-Readable Clinical Reports (Zero Raw JSON)**:
+  - Transforms technical inputs into clean, unit-labeled parameters (`mm Hg`, `mg/dL`, `bpm`, `g/dL`, `mL/min/1.73m²`).
+  - Strips all developer internals, model filenames, internal thresholds, and debug metrics.
+  - High-visibility result cards, plain-language explanations, symptoms, risk factors, numbered next steps, lifestyle recommendations, and emergency warning signs.
+- **A4 Printable & PDF Layout**: Clean `@media print` formatting optimized for standard A4 printing and browser "Save as PDF" without broken cards or orphaned headers.
+- **Session Screening History**: Saves and views past reports generated during the session.
+
+---
+
+## Application Workflow Architecture
+
+```text
+                    ┌───────────────────────────┐
+                    │  Patient Details Screen   │
+                    │   (frontend/index.html)   │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌───────────────────────────┐
+                    │    Disease Selection      │
+                    │ (frontend/dashboard.html) │
+                    └─────────────┬─────────────┘
+                                  │
+         ┌────────────────────────┼────────────────────────┐
+         ▼                        ▼                        ▼
+┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│  Heart Disease   │    │  Chest X-Ray     │    │  Kidney Disease  │
+│ (frontend/heart) │    │(frontend/pneumo) │    │(frontend/kidney) │
+└────────┬─────────┘    └────────┬─────────┘    └────────┬─────────┘
+         │                       │                       │
+         └───────────────────────┼───────────────────────┘
+                                 │
+                                 ▼
+                    ┌───────────────────────────┐
+                    │      FastAPI Backend      │
+                    │     (app/api/routes.py)   │
+                    └─────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌───────────────────────────┐
+                    │    Report Builder         │
+                    │ (app/reports/report_builder)
+                    └─────────────┬─────────────┘
+                                 │
+                                 ▼
+                    ┌───────────────────────────┐
+                    │  Human-Readable Report UI │
+                    │     • Zero Raw JSON       │
+                    │     • Risk Stratification │
+                    │     • Emergency Warning   │
+                    └─────────────┬─────────────┘
+                                  │
+                     ┌────────────┴────────────┐
+                     ▼                         ▼
+             ┌───────────────┐         ┌───────────────┐
+             │ Print Report  │         │ Save as PDF   │
+             └───────────────┘         └───────────────┘
 ```
 
-## Model Choices
+---
 
-### Pneumonia Detection
+## Quickstart & Local Execution
 
-`scripts/train_xray.py` trains a transfer-learning CNN using EfficientNetB0 by default. It uses resizing, augmentation, class weighting, early stopping, test-set evaluation, and threshold calibration to reduce false positives. The model is saved to `models/pneumonia_model.keras`, while the deployed decision threshold is saved to `models/pneumonia_metadata.json`.
+### 1. Prerequisites & Virtual Environment
 
-The API accepts JPEG/PNG images, validates content type and size, runs preprocessing, and returns:
-
-- predicted label
-- confidence
-- class probabilities
-- practitioner-facing interpretation
-
-Grad-CAM support is included in the service structure and can be extended by selecting a target convolutional layer for the saved architecture.
-
-### Heart Disease Prediction
-
-`scripts/train_heart.py` trains several tabular models and selects the best by ROC-AUC:
-
-- Logistic Regression
-- Random Forest
-- Gradient Boosting
-
-The final pipeline handles scaling and model inference together, then saves `models/heart_model.joblib`. It exports accuracy, F1-score, ROC-AUC, confusion matrix, classification report, and feature importance to `reports/heart_metrics.json`.
-
-## Setup
+Ensure you have Python 3.10+ installed.
 
 ```bash
-python -m venv .venv
+# Clone repository and enter directory
+cd "c:\Users\SUMUKHA\Documents\Pneumonia (3)\Pneumonia\Pneumonia"
+
+# Activate virtual environment (Windows)
 .venv\Scripts\activate
+
+# Install all runtime and test dependencies
 pip install -r requirements.txt
 ```
 
-## Train Models
+### 2. Run the Application
 
-Train the heart disease model:
-
-```bash
-python scripts/train_heart.py --data heart.csv
-```
-
-Train the pneumonia model:
-
-```bash
-python scripts/train_xray.py --data-dir chest_xray --epochs 10 --batch-size 32
-```
-
-To bias the operating point toward fewer normal X-rays being flagged as pneumonia, increase `--target-specificity`; to increase sensitivity, lower it.
-
-For a quick smoke test of the X-ray pipeline:
-
-```bash
-python scripts/train_xray.py --data-dir chest_xray --epochs 1 --batch-size 16 --image-size 160
-```
-
-## Run the Application
+Launch the FastAPI application server (serving both backend APIs and static frontend):
 
 ```bash
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
+### 3. Open in Browser
 
-## Deploy Frontend on Vercel
+Open your web browser and navigate to:
 
-Vercel is best used for the static practitioner UI. Keep the TensorFlow/FastAPI backend on a Python-friendly host such as Render, Railway, Hugging Face Spaces, AWS, Azure, or GCP.
+👉 **[http://127.0.0.1:8000](http://127.0.0.1:8000)**
 
-1. Push this repository to GitHub.
-2. In Vercel, import the GitHub repository.
-3. Keep the default root directory as the repository root.
-4. Vercel will run:
+---
+
+## API Reference
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/health` | Healthcheck and model readiness status |
+| `GET` | `/api/metadata/heart-fields` | Field metadata and valid ranges for Heart screening |
+| `GET` | `/api/metadata/kidney-fields` | Field metadata and valid ranges for Kidney screening |
+| `POST` | `/api/predict/heart` | Multi-feature cardiovascular risk screening |
+| `POST` | `/api/predict/pneumonia` | Chest X-ray image upload and pulmonary analysis |
+| `POST` | `/api/predict/kidney` | Renal panel biomarker screening |
+
+---
+
+## Running Automated Tests
+
+Run the full test suite using `pytest`:
 
 ```bash
-npm run build
+python -m pytest -v
 ```
 
-5. Set the Vercel environment variable `API_BASE_URL` to your deployed backend URL, for example:
+This verifies:
+1. Health and metadata endpoints.
+2. Positive and negative prediction flows for Heart, Kidney, and Pneumonia models.
+3. Form validation and demographic prefill schemas.
+4. Report builder output formatting and zero raw JSON integrity.
 
-```text
-https://your-disease-api.onrender.com
-```
+---
 
-6. Redeploy the Vercel project.
+## Clinical Safety Notice
 
-For local development, `frontend/config.js` leaves `API_BASE_URL` empty, so the UI calls the same-origin FastAPI routes at `/api/...`.
-
-## API Endpoints
-
-- `GET /api/health`: service and model status.
-- `POST /api/predict/heart`: heart disease prediction from structured features.
-- `POST /api/predict/pneumonia`: pneumonia prediction from an uploaded image.
-- `GET /api/metadata/heart-fields`: UI metadata for heart form fields.
-
-## Clinical Use Disclaimer
-
-This system is intended for educational and prototyping use only. It does not diagnose disease, replace clinical judgment, or substitute for radiologist/cardiologist review. Predictions should be interpreted alongside patient history, examination, imaging quality, lab findings, and local clinical protocols.
+> **Important Notice**: This application is an artificial intelligence decision-support tool intended for preliminary health screening and educational evaluation. It does **not** constitute an official clinical diagnosis, nor does it replace the clinical judgment of a licensed healthcare provider, radiologist, cardiologist, or nephrologist. Patients with concerning symptoms or medical emergencies should seek immediate professional medical attention.

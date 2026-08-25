@@ -1,76 +1,101 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cardio-Pulmonary AI Console</title>
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">Clinical Decision Support</p>
-        <h1>Cardio-Pulmonary AI Console</h1>
-      </div>
-      <div class="status" id="modelStatus">Checking models...</div>
-    </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to AI Health Screening | MediVision AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="onboarding-page">
 
-    <main>
-      <section class="workspace">
-        <nav class="tabs" aria-label="Prediction tools">
-          <button class="tab active" data-panel="xrayPanel">Chest X-ray</button>
-          <button class="tab" data-panel="heartPanel">Heart Risk</button>
-        </nav>
-
-        <section class="panel active" id="xrayPanel">
-          <div class="panel-header">
-            <div>
-              <h2>Pneumonia Detection</h2>
-              <p>Upload a frontal chest X-ray image for a binary pneumonia screening prediction.</p>
+    <div class="onboarding-card">
+        <div class="onboarding-header">
+            <div class="onboarding-badge">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>MediVision AI Decision Support</span>
             </div>
-          </div>
+            <h1>Welcome to AI Health Screening</h1>
+            <p>Let's start with a few basic details so we can personalize your screening report and accurately interpret your assessment metrics.</p>
+        </div>
 
-          <form class="xray-layout" id="xrayForm">
-            <label class="dropzone" for="xrayFile">
-              <input id="xrayFile" type="file" accept="image/png,image/jpeg" />
-              <span class="upload-icon">+</span>
-              <strong>Select chest X-ray</strong>
-              <small>JPEG or PNG, up to 8 MB</small>
-              <img id="xrayPreview" alt="" />
-            </label>
-            <aside class="result-pane">
-              <button type="submit" class="primary">Run X-ray Prediction</button>
-              <div id="xrayResult" class="result empty">No image analyzed yet.</div>
-            </aside>
-          </form>
-        </section>
-
-        <section class="panel" id="heartPanel">
-          <div class="panel-header">
-            <div>
-              <h2>Heart Disease Prediction</h2>
-              <p>Enter patient parameters from the structured heart dataset schema.</p>
+        <form id="patientOnboardingForm" class="onboarding-form" novalidate>
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="patientName">
+                    <i class="fa-regular fa-user"></i> Full Name
+                    <span class="field-hint">(Required)</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="patientName" 
+                    class="form-control" 
+                    placeholder="Enter your full name (e.g. Sumukha Kashyap)" 
+                    autocomplete="name"
+                    required
+                >
+                <div id="nameError" class="error-message"></div>
             </div>
-          </div>
 
-          <form id="heartForm">
-            <div class="form-grid" id="heartFields"></div>
-            <div class="form-actions">
-              <button type="button" class="secondary" id="loadExample">Load Example</button>
-              <button type="submit" class="primary">Run Heart Prediction</button>
+            <!-- Age -->
+            <div class="form-group">
+                <label for="patientAge">
+                    <i class="fa-regular fa-calendar"></i> Age
+                    <span class="field-hint">(in years, 1 – 120)</span>
+                </label>
+                <input 
+                    type="number" 
+                    id="patientAge" 
+                    class="form-control" 
+                    placeholder="Enter your age (e.g. 25)" 
+                    min="1" 
+                    max="120" 
+                    required
+                >
+                <div id="ageError" class="error-message"></div>
             </div>
-          </form>
-          <div id="heartResult" class="result empty">No patient record analyzed yet.</div>
-        </section>
-      </section>
 
-      <section class="clinical-note">
-        <strong>Clinical disclaimer</strong>
-        <span>This prototype supports triage and education only. It is not a diagnosis and must be reviewed with clinical findings, image quality, and local protocols.</span>
-      </section>
-    </main>
+            <!-- Gender -->
+            <div class="form-group">
+                <label>
+                    <i class="fa-solid fa-venus-mars"></i> Biological Sex / Gender
+                    <span class="field-hint">(Used for clinical reference ranges)</span>
+                </label>
+                <div class="gender-select-grid">
+                    <label class="gender-option selected">
+                        <input type="radio" name="gender" value="Male" checked>
+                        <i class="fa-solid fa-mars"></i> Male
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="Female">
+                        <i class="fa-solid fa-venus"></i> Female
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="Other">
+                        <i class="fa-solid fa-genderless"></i> Other
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="Prefer not to say">
+                        <i class="fa-solid fa-user-shield"></i> Prefer not to say
+                    </label>
+                </div>
+                <div id="genderError" class="error-message"></div>
+            </div>
 
-    <script src="/config.js"></script>
-    <script src="/app.js"></script>
-  </body>
+            <!-- Continue Button -->
+            <button type="submit" class="btn-primary" style="margin-top: 10px;">
+                <span>Continue to Screening Selection</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <p class="privacy-notice">
+            <i class="fa-solid fa-lock"></i> Your demographic details remain private in your active screening session and are solely used to format your clinical summary report.
+        </p>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
 </html>

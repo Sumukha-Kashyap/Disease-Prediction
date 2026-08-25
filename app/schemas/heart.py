@@ -1,4 +1,8 @@
+from __future__ import annotations
+
+from typing import Optional
 from pydantic import BaseModel, Field
+from app.schemas.patient import PatientProfile
 
 
 class HeartInput(BaseModel):
@@ -15,3 +19,4 @@ class HeartInput(BaseModel):
     slope: int = Field(..., ge=0, le=2)
     ca: int = Field(..., ge=0, le=4)
     thal: int = Field(..., ge=0, le=3)
+    patient: Optional[PatientProfile] = None

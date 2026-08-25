@@ -7,6 +7,7 @@ REPORT_DIR = BASE_DIR / "reports"
 STATIC_DIR = BASE_DIR / "frontend"
 
 HEART_MODEL_PATH = MODEL_DIR / "heart_model.joblib"
+KIDNEY_MODEL_PATH = MODEL_DIR / "kidney_model.joblib"
 PNEUMONIA_MODEL_PATH = MODEL_DIR / "pneumonia_model.keras"
 PNEUMONIA_METADATA_PATH = MODEL_DIR / "pneumonia_metadata.json"
 

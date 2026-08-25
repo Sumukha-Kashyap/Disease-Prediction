@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Screening Dashboard | MediVision AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <div class="brand-title">MediVision</div>
+                <div class="brand-subtitle">AI Health Screening</div>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fa-solid fa-house-medical"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="heart.html" class="nav-item">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>Heart Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="pneumonia.html" class="nav-item">
+                    <i class="fa-solid fa-lungs"></i>
+                    <span>Pneumonia X-Ray</span>
+                </a>
+            </li>
+            <li>
+                <a href="kidney.html" class="nav-item">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Kidney Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Patient Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>MediVision Decision Support</div>
+            <div style="font-size: 10px; margin-top: 4px; opacity: 0.7;">v2.0 • AI-Assisted Care</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-breadcrumb">
+                <i class="fa-solid fa-shield-halved" style="color: var(--primary-600);"></i>
+                <span>Clinical Screening</span>
+                <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                <span class="current">Disease Selection</span>
+            </div>
+
+            <div class="patient-badge-bar">
+                <div class="active-patient-chip">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <div>
+                        <strong>Patient:</strong> <span class="patient-name">Guest Patient</span>
+                        <span class="patient-meta" style="color: var(--neutral-500); font-size: 12px; margin-left: 4px;"></span>
+                    </div>
+                    <button class="chip-action-btn" onclick="editPatientProfile()">Change</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="content-container">
+            <!-- Hero Banner -->
+            <div class="dashboard-hero">
+                <div>
+                    <h2>Welcome to AI Disease Screening 👋</h2>
+                    <p>Select a validated machine learning screening module below. Your active patient profile details will automatically accompany all generated clinical reports.</p>
+                </div>
+                <div class="hero-patient-tag">
+                    <div class="label"><i class="fa-solid fa-user-check"></i> Active Profile</div>
+                    <div class="name">Guest Patient</div>
+                    <div class="details">Details on file</div>
+                </div>
+            </div>
+
+            <!-- Disease Screening Grid -->
+            <div class="section-header">
+                <h2>AI Clinical Screening Modules</h2>
+                <p>Choose an organ system or clinical modality to initiate preliminary AI screening.</p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- 1. Heart Disease -->
+                <div class="module-card heart">
+                    <div class="module-icon-wrap">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3>Cardiovascular Health</h3>
+                    <p>Evaluates multi-parametric cardiovascular indicators including blood pressure, lipid profiles, resting ECG, and exercise stress biomarkers.</p>
+                    <div class="module-tags">
+                        <span class="module-tag"><i class="fa-solid fa-chart-line"></i> 13 Clinical Indicators</span>
+                        <span class="module-tag"><i class="fa-solid fa-bolt"></i> Instant Risk Score</span>
+                    </div>
+                    <a href="heart.html" class="btn-module">
+                        <span>Start Heart Screening</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- 2. Pneumonia -->
+                <div class="module-card pneumonia">
+                    <div class="module-icon-wrap">
+                        <i class="fa-solid fa-lungs"></i>
+                    </div>
+                    <h3>Pulmonary X-Ray Screening</h3>
+                    <p>Analyzes chest radiographs using a deep convolutional neural network trained to detect pulmonary consolidation and infectious infiltration.</p>
+                    <div class="module-tags">
+                        <span class="module-tag"><i class="fa-solid fa-image"></i> Chest Radiograph (X-ray)</span>
+                        <span class="module-tag"><i class="fa-solid fa-microchip"></i> Deep Learning CNN</span>
+                    </div>
+                    <a href="pneumonia.html" class="btn-module">
+                        <span>Upload Chest X-Ray</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- 3. Kidney Disease -->
+                <div class="module-card kidney">
+                    <div class="module-icon-wrap">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <h3>Renal & Kidney Health</h3>
+                    <p>Screens for chronic kidney disease risk using renal filtration biomarkers such as Serum Creatinine, eGFR, proteinuria, and metabolic vitals.</p>
+                    <div class="module-tags">
+                        <span class="module-tag"><i class="fa-solid fa-flask"></i> Renal Panel Labs</span>
+                        <span class="module-tag"><i class="fa-solid fa-shield-halved"></i> Filtration Risk</span>
+                    </div>
+                    <a href="kidney.html" class="btn-module">
+                        <span>Start Kidney Screening</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Assistant & Protocol Notes -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+                <div class="report-section" style="margin-bottom: 0;">
+                    <div class="report-section-title">
+                        <i class="fa-solid fa-circle-check" style="color: var(--success-600);"></i>
+                        AI Screening System Status
+                    </div>
+                    <ul class="report-list">
+                        <li><strong>Cardiovascular Pipeline:</strong> Calibrated tabular ML model active</li>
+                        <li><strong>Pulmonary Deep Learning:</strong> High-resolution X-ray CNN classifier active</li>
+                        <li><strong>Renal Biomarker Pipeline:</strong> Multi-feature Random Forest model active</li>
+                    </ul>
+                </div>
+
+                <div class="report-section" style="margin-bottom: 0;">
+                    <div class="report-section-title">
+                        <i class="fa-solid fa-shield-heart" style="color: var(--primary-600);"></i>
+                        Clinical Best Practices
+                    </div>
+                    <p style="font-size: 14px; color: var(--neutral-600); line-height: 1.6;">
+                        AI screening outputs provide risk-stratified preliminary insights. All findings should be correlated with a physical examination, diagnostic imaging review, and clinical consultation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

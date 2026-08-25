@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Analytics & Performance | MediVision AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <div class="brand-title">MediVision</div>
+                <div class="brand-subtitle">AI Health Screening</div>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-house-medical"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="heart.html" class="nav-item">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>Heart Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="pneumonia.html" class="nav-item">
+                    <i class="fa-solid fa-lungs"></i>
+                    <span>Pneumonia X-Ray</span>
+                </a>
+            </li>
+            <li>
+                <a href="kidney.html" class="nav-item">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Kidney Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Patient Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>MediVision Decision Support</div>
+            <div style="font-size: 10px; margin-top: 4px; opacity: 0.7;">Analytics Module</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-breadcrumb">
+                <a href="dashboard.html">Dashboard</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                <span class="current">AI Analytics & Calibration</span>
+            </div>
+
+            <div class="patient-badge-bar">
+                <div class="active-patient-chip">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <div>
+                        <strong>Patient:</strong> <span class="patient-name">Guest Patient</span>
+                        <span class="patient-meta" style="color: var(--neutral-500); font-size: 12px; margin-left: 4px;"></span>
+                    </div>
+                    <button class="chip-action-btn" onclick="editPatientProfile()">Change</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="content-container">
+            <div class="section-header">
+                <h2>Clinical AI Model Evaluation & Metrics</h2>
+                <p>Validated performance metrics across active machine learning classifiers.</p>
+            </div>
+
+            <div class="modules-grid">
+                <div class="report-section">
+                    <div class="report-section-title">
+                        <i class="fa-solid fa-heart-pulse" style="color: var(--danger-600);"></i>
+                        Cardiovascular Model
+                    </div>
+                    <ul class="report-list">
+                        <li><strong>Architecture:</strong> scikit-learn Pipeline (Ensemble)</li>
+                        <li><strong>Target Specificity:</strong> High sensitivity tuning for early risk detection</li>
+                        <li><strong>Validation Metric:</strong> ROC-AUC Optimized</li>
+                        <li><strong>Status:</strong> Active & Calibrated</li>
+                    </ul>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-section-title">
+                        <i class="fa-solid fa-lungs" style="color: var(--primary-600);"></i>
+                        Pulmonary CNN Model
+                    </div>
+                    <ul class="report-list">
+                        <li><strong>Architecture:</strong> Deep Convolutional Neural Network (EfficientNet)</li>
+                        <li><strong>Modality:</strong> Chest Radiographs (X-ray)</li>
+                        <li><strong>Input Resolution:</strong> 128 × 128 RGB</li>
+                        <li><strong>Status:</strong> Active & Calibrated</li>
+                    </ul>
+                </div>
+
+                <div class="report-section">
+                    <div class="report-section-title">
+                        <i class="fa-solid fa-flask" style="color: var(--accent-teal);"></i>
+                        Renal Biomarker Model
+                    </div>
+                    <ul class="report-list">
+                        <li><strong>Architecture:</strong> Random Forest Classifier</li>
+                        <li><strong>Features:</strong> 12 Multi-Parametric Renal Biomarkers</li>
+                        <li><strong>Calibration:</strong> Probabilistic Risk Stratification</li>
+                        <li><strong>Status:</strong> Active & Calibrated</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

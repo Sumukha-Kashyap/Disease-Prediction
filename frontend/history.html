@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screening History | MediVision AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <div class="brand-title">MediVision</div>
+                <div class="brand-subtitle">AI Health Screening</div>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-house-medical"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="heart.html" class="nav-item">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>Heart Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="pneumonia.html" class="nav-item">
+                    <i class="fa-solid fa-lungs"></i>
+                    <span>Pneumonia X-Ray</span>
+                </a>
+            </li>
+            <li>
+                <a href="kidney.html" class="nav-item">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Kidney Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Patient Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>MediVision Decision Support</div>
+            <div style="font-size: 10px; margin-top: 4px; opacity: 0.7;">Screening History</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-breadcrumb">
+                <a href="dashboard.html">Dashboard</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                <span class="current">Screening History</span>
+            </div>
+
+            <div class="patient-badge-bar">
+                <div class="active-patient-chip">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <div>
+                        <strong>Patient:</strong> <span class="patient-name">Guest Patient</span>
+                        <span class="patient-meta" style="color: var(--neutral-500); font-size: 12px; margin-left: 4px;"></span>
+                    </div>
+                    <button class="chip-action-btn" onclick="editPatientProfile()">Change</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="content-container">
+            <div class="section-header">
+                <h2>Recent AI Screening Reports</h2>
+                <p>View, print, or download previously generated clinical screening reports from your session.</p>
+            </div>
+
+            <div class="report-section" style="padding: 0; overflow: hidden;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+                    <thead style="background: var(--neutral-100); border-bottom: 1.5px solid var(--neutral-200);">
+                        <tr>
+                            <th style="padding: 14px 20px; font-weight: 700; color: var(--neutral-800);">Date</th>
+                            <th style="padding: 14px 20px; font-weight: 700; color: var(--neutral-800);">Patient Name</th>
+                            <th style="padding: 14px 20px; font-weight: 700; color: var(--neutral-800);">Screening Module</th>
+                            <th style="padding: 14px 20px; font-weight: 700; color: var(--neutral-800);">Risk Indicator</th>
+                            <th style="padding: 14px 20px; font-weight: 700; color: var(--neutral-800);">Probability</th>
+                            <th style="padding: 14px 20px; font-weight: 700; color: var(--neutral-800);">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Container for displaying clicked historic report -->
+            <div id="historyReportContainer" style="margin-top: 30px;"></div>
+        </div>
+    </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

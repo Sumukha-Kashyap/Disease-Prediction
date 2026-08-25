@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidney Disease AI Screening | MediVision AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <div class="brand-title">MediVision</div>
+                <div class="brand-subtitle">AI Health Screening</div>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-house-medical"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="heart.html" class="nav-item">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>Heart Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="pneumonia.html" class="nav-item">
+                    <i class="fa-solid fa-lungs"></i>
+                    <span>Pneumonia X-Ray</span>
+                </a>
+            </li>
+            <li>
+                <a href="kidney.html" class="nav-item active">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Kidney Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Patient Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>MediVision Decision Support</div>
+            <div style="font-size: 10px; margin-top: 4px; opacity: 0.7;">Nephrology Module</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-breadcrumb">
+                <a href="dashboard.html">Dashboard</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                <span class="current">Renal & Kidney Health Screening</span>
+            </div>
+
+            <div class="patient-badge-bar">
+                <div class="active-patient-chip">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <div>
+                        <strong>Patient:</strong> <span class="patient-name">Guest Patient</span>
+                        <span class="patient-meta" style="color: var(--neutral-500); font-size: 12px; margin-left: 4px;"></span>
+                    </div>
+                    <button class="chip-action-btn" onclick="editPatientProfile()">Change</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="content-container">
+            <div class="screening-card">
+                <div class="screening-intro">
+                    <div class="screening-intro-left">
+                        <div class="screening-intro-icon" style="background: var(--accent-teal-light); color: var(--accent-teal);">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </div>
+                        <div class="screening-intro-title">
+                            <h1>Renal Function & Kidney Disease AI Screening</h1>
+                            <p>Enter renal panel laboratory values and clinical metrics for AI-assisted kidney health evaluation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="kidneyForm" onsubmit="event.preventDefault(); uploadKidneyForm();">
+                    <!-- Section 1: Demographics & Blood Pressure -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-user" style="color: var(--accent-teal);"></i>
+                        Demographics & Vascular Measurements
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="kidney-Age">Age <span class="unit-addon">(years)</span></label>
+                            <input id="kidney-Age" type="number" class="form-control" value="50" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-Gender">Gender</label>
+                            <select id="kidney-Gender" class="form-control">
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-BMI">Body Mass Index (BMI) <span class="unit-addon">(kg/m²)</span></label>
+                            <input id="kidney-BMI" type="number" class="form-control" step="0.1" value="25.0" min="10" max="80" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-Smoking">Smoking Status</label>
+                            <select id="kidney-Smoking" class="form-control">
+                                <option value="0" selected>Non-Smoker</option>
+                                <option value="1">Active / History of Smoking</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-SystolicBP">Systolic BP <span class="unit-addon">(mm Hg)</span></label>
+                            <input id="kidney-SystolicBP" type="number" class="form-control" value="120" min="50" max="280" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-DiastolicBP">Diastolic BP <span class="unit-addon">(mm Hg)</span></label>
+                            <input id="kidney-DiastolicBP" type="number" class="form-control" value="80" min="30" max="180" required>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Renal Panel Biomarkers -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-flask-vial" style="color: var(--accent-teal);"></i>
+                        Renal Biomarkers & Metabolic Blood Panel
+                    </div>
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label for="kidney-FastingBloodSugar">Fasting Blood Sugar <span class="unit-addon">(mg/dL)</span></label>
+                            <input id="kidney-FastingBloodSugar" type="number" class="form-control" value="90" min="40" max="500" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-SerumCreatinine">Serum Creatinine <span class="unit-addon">(mg/dL)</span></label>
+                            <input id="kidney-SerumCreatinine" type="number" class="form-control" step="0.01" value="1.00" min="0.1" max="20.0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-GFR">Glomerular Filtration Rate (eGFR) <span class="unit-addon">(mL/min)</span></label>
+                            <input id="kidney-GFR" type="number" class="form-control" step="0.1" value="90.0" min="1" max="200" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-HemoglobinLevels">Hemoglobin Level <span class="unit-addon">(g/dL)</span></label>
+                            <input id="kidney-HemoglobinLevels" type="number" class="form-control" step="0.1" value="13.5" min="2" max="25" required>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Urinalysis & Clinical History -->
+                    <div class="form-section-title">
+                        <i class="fa-solid fa-notes-medical" style="color: var(--accent-teal);"></i>
+                        Urinalysis & Family Medical History
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="kidney-ProteinInUrine">Protein in Urine (Proteinuria)</label>
+                            <select id="kidney-ProteinInUrine" class="form-control">
+                                <option value="0" selected>Absent (Normal)</option>
+                                <option value="1">Present (Proteinuria Detected)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kidney-FamilyHistoryKidneyDisease">Family History of Kidney Disease</label>
+                            <select id="kidney-FamilyHistoryKidneyDisease" class="form-control">
+                                <option value="0" selected>No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="margin-top: 16px;">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Run AI Renal Screening</span>
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div id="kidneyLoading" class="loading-box">
+                    <div class="spinner"></div>
+                    <h3>Evaluating Renal Biomarkers...</h3>
+                    <p style="color: var(--neutral-500); font-size: 14px;">Analyzing filtration parameters, creatinine levels, and metabolic indicators.</p>
+                </div>
+            </div>
+
+            <!-- Complete Human-Readable Report Output -->
+            <div id="kidneyResult"></div>
+        </div>
+    </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
