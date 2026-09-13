@@ -49,6 +49,18 @@
                 </a>
             </li>
             <li>
+                <a href="brain.html" class="nav-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Brain Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="liver.html" class="nav-item">
+                    <i class="fa-solid fa-capsules"></i>
+                    <span>Liver Disease</span>
+                </a>
+            </li>
+            <li>
                 <a href="index.html" class="nav-item">
                     <i class="fa-solid fa-user-pen"></i>
                     <span>Patient Profile</span>
@@ -157,6 +169,40 @@
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
+
+                <!-- 4. Brain Disease -->
+                <div class="module-card brain">
+                    <div class="module-icon-wrap">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>Neurological & Brain MRI</h3>
+                    <p>Evaluates brain magnetic resonance imaging scans to screen for intracranial abnormalities, gliomas, meningiomas, and pituitary tumors.</p>
+                    <div class="module-tags">
+                        <span class="module-tag"><i class="fa-solid fa-brain"></i> Brain MRI Scan</span>
+                        <span class="module-tag"><i class="fa-solid fa-microchip"></i> 4-Class Deep CNN</span>
+                    </div>
+                    <a href="brain.html" class="btn-module">
+                        <span>Upload Brain MRI</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- 5. Liver Disease -->
+                <div class="module-card liver">
+                    <div class="module-icon-wrap">
+                        <i class="fa-solid fa-capsules"></i>
+                    </div>
+                    <h3>Hepatic & Liver CT</h3>
+                    <p>Screens abdominal computed tomography scans for hepatic steatosis (fatty liver disease) and liver parenchyma density variations.</p>
+                    <div class="module-tags">
+                        <span class="module-tag"><i class="fa-solid fa-image"></i> Liver CT Scan</span>
+                        <span class="module-tag"><i class="fa-solid fa-microchip"></i> Steatosis AI Model</span>
+                    </div>
+                    <a href="liver.html" class="btn-module">
+                        <span>Upload Liver CT</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
             </div>
 
             <!-- Assistant & Protocol Notes -->
@@ -167,9 +213,11 @@
                         AI Screening System Status
                     </div>
                     <ul class="report-list">
-                        <li><strong>Cardiovascular Pipeline:</strong> Calibrated tabular ML model active</li>
+                        <li><strong>Cardiovascular Pipeline:</strong> Calibrated ECG deep learning model active</li>
                         <li><strong>Pulmonary Deep Learning:</strong> High-resolution X-ray CNN classifier active</li>
-                        <li><strong>Renal Biomarker Pipeline:</strong> Multi-feature Random Forest model active</li>
+                        <li><strong>Renal CT Pipeline:</strong> Multi-class kidney CT deep learning model active</li>
+                        <li><strong>Neurological Pipeline:</strong> Brain MRI multi-class tumor classifier active</li>
+                        <li><strong>Hepatic CT Pipeline:</strong> Liver steatosis deep learning classifier active</li>
                     </ul>
                 </div>
 

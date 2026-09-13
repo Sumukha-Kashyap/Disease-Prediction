@@ -18,6 +18,14 @@ DISEASE_INFO = _load_disease_info()
 
 
 def _format_heart_inputs(raw: dict) -> List[Dict[str, str]]:
+    if raw.get("image_type"):
+        return [
+            {"label": "Assessment Type", "value": "Cardiovascular Electrocardiogram (ECG) AI Screening"},
+            {"label": "Image Submission", "value": "ECG rhythm strip image uploaded and analyzed"},
+            {"label": "Analysis Target", "value": "Cardiac rhythm, morphology & myocardial infarction patterns"},
+            {"label": "Quality Status", "value": "Processed successfully for AI feature screening"}
+        ]
+
     labels = {
         "age": ("Age", lambda v: f"{v} years"),
         "sex": ("Sex", lambda v: "Male" if int(v) == 1 else "Female"),
@@ -64,6 +72,14 @@ def _format_heart_inputs(raw: dict) -> List[Dict[str, str]]:
 
 
 def _format_kidney_inputs(raw: dict) -> List[Dict[str, str]]:
+    if raw.get("image_type"):
+        return [
+            {"label": "Assessment Type", "value": "Renal Computed Tomography (CT) AI Screening"},
+            {"label": "Image Submission", "value": "Kidney CT scan image uploaded and analyzed"},
+            {"label": "Analysis Target", "value": "Renal parenchyma, cysts, calculi & neoplastic lesions"},
+            {"label": "Quality Status", "value": "Processed successfully for AI feature screening"}
+        ]
+
     labels = {
         "Age": ("Age", lambda v: f"{int(v)} years"),
         "Gender": ("Gender", lambda v: "Male" if int(v) == 1 else "Female"),
@@ -99,6 +115,24 @@ def _format_xray_inputs(raw: dict) -> List[Dict[str, str]]:
     ]
 
 
+def _format_brain_inputs(raw: dict) -> List[Dict[str, str]]:
+    return [
+        {"label": "Assessment Type", "value": "Brain Magnetic Resonance Imaging (MRI) AI Screening"},
+        {"label": "Image Submission", "value": "Brain MRI scan image uploaded and analyzed"},
+        {"label": "Analysis Target", "value": "Cerebral tissue, ventricular symmetry & lesion classification"},
+        {"label": "Quality Status", "value": "Processed successfully for AI feature screening"}
+    ]
+
+
+def _format_liver_inputs(raw: dict) -> List[Dict[str, str]]:
+    return [
+        {"label": "Assessment Type", "value": "Hepatic Computed Tomography (CT) AI Screening"},
+        {"label": "Image Submission", "value": "Abdominal/Liver CT scan image uploaded and analyzed"},
+        {"label": "Analysis Target", "value": "Hepatic parenchyma, attenuation density & steatosis patterns"},
+        {"label": "Quality Status", "value": "Processed successfully for AI feature screening"}
+    ]
+
+
 def _risk_level_from_probability(prob: float) -> str:
     if prob >= 0.70:
         return "High"
@@ -116,6 +150,7 @@ def build_report(
     model_name: Optional[str] = None,
     model_version: Optional[str] = None,
     explanation: Optional[dict] = None,
+    risk_level_override: Optional[str] = None,
 ) -> dict:
     disease_meta = DISEASE_INFO.get(disease_key, {})
     now = datetime.now(timezone.utc)
@@ -153,7 +188,13 @@ def build_report(
 
     prob_pct = None
     risk_level = "Low"
-    if probability is not None:
+    if risk_level_override is not None:
+        # Multi-class image services (Heart ECG, Kidney CT) supply a class-based
+        # risk bucket directly; probability is still displayed as model confidence.
+        risk_level = risk_level_override
+        if probability is not None:
+            prob_pct = round(float(probability) * 100, 2)
+    elif probability is not None:
         prob_pct = round(float(probability) * 100, 2)
         risk_level = _risk_level_from_probability(float(probability))
     elif bool(prediction):
@@ -164,8 +205,10 @@ def build_report(
     # Screening type
     screening_types = {
         "Pneumonia": "Chest Radiograph (X-ray) Pulmonary Screening",
-        "Heart Disease": "Cardiovascular Risk Factor & Clinical Indicator Screening",
-        "Kidney Disease": "Renal Function & Biomarker Risk Screening",
+        "Heart Disease": "Cardiovascular Electrocardiogram (ECG) AI Screening" if input_summary.get("image_type") else "Cardiovascular Risk Factor & Clinical Indicator Screening",
+        "Kidney Disease": "Renal Computed Tomography (CT) AI Screening" if input_summary.get("image_type") else "Renal Function & Biomarker Risk Screening",
+        "Brain Disease": "Brain Magnetic Resonance Imaging (MRI) AI Screening",
+        "Liver Disease": "Hepatic Computed Tomography (CT) AI Screening",
     }
     screening_type = screening_types.get(disease_key, f"{disease_key} AI Screening")
 
@@ -190,6 +233,10 @@ def build_report(
         human_inputs = _format_kidney_inputs(input_summary)
     elif disease_key == "Pneumonia":
         human_inputs = _format_xray_inputs(input_summary)
+    elif disease_key == "Brain Disease":
+        human_inputs = _format_brain_inputs(input_summary)
+    elif disease_key == "Liver Disease":
+        human_inputs = _format_liver_inputs(input_summary)
     else:
         human_inputs = [{"label": k.replace("_", " ").title(), "value": str(v)} for k, v in input_summary.items()]
 

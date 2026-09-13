@@ -49,6 +49,18 @@
                 </a>
             </li>
             <li>
+                <a href="brain.html" class="nav-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Brain Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="liver.html" class="nav-item">
+                    <i class="fa-solid fa-capsules"></i>
+                    <span>Liver Disease</span>
+                </a>
+            </li>
+            <li>
                 <a href="index.html" class="nav-item">
                     <i class="fa-solid fa-user-pen"></i>
                     <span>Patient Profile</span>
@@ -93,108 +105,42 @@
                             <i class="fa-solid fa-stethoscope"></i>
                         </div>
                         <div class="screening-intro-title">
-                            <h1>Renal Function & Kidney Disease AI Screening</h1>
-                            <p>Enter renal panel laboratory values and clinical metrics for AI-assisted kidney health evaluation.</p>
+                            <h1>Renal Computed Tomography (CT) AI Screening</h1>
+                            <p>Upload an abdominal or renal CT scan cross-sectional image for AI-assisted kidney abnormality and lesion detection.</p>
                         </div>
                     </div>
                 </div>
 
-                <form id="kidneyForm" onsubmit="event.preventDefault(); uploadKidneyForm();">
-                    <!-- Section 1: Demographics & Blood Pressure -->
-                    <div class="form-section-title">
-                        <i class="fa-solid fa-user" style="color: var(--accent-teal);"></i>
-                        Demographics & Vascular Measurements
-                    </div>
-                    <div class="form-grid-3">
-                        <div class="form-group">
-                            <label for="kidney-Age">Age <span class="unit-addon">(years)</span></label>
-                            <input id="kidney-Age" type="number" class="form-control" value="50" min="1" max="120" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-Gender">Gender</label>
-                            <select id="kidney-Gender" class="form-control">
-                                <option value="1">Male</option>
-                                <option value="0">Female</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-BMI">Body Mass Index (BMI) <span class="unit-addon">(kg/m²)</span></label>
-                            <input id="kidney-BMI" type="number" class="form-control" step="0.1" value="25.0" min="10" max="80" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-Smoking">Smoking Status</label>
-                            <select id="kidney-Smoking" class="form-control">
-                                <option value="0" selected>Non-Smoker</option>
-                                <option value="1">Active / History of Smoking</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-SystolicBP">Systolic BP <span class="unit-addon">(mm Hg)</span></label>
-                            <input id="kidney-SystolicBP" type="number" class="form-control" value="120" min="50" max="280" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-DiastolicBP">Diastolic BP <span class="unit-addon">(mm Hg)</span></label>
-                            <input id="kidney-DiastolicBP" type="number" class="form-control" value="80" min="30" max="180" required>
-                        </div>
-                    </div>
+                <!-- Drag and drop zone -->
+                <div id="uploadDropzone" class="upload-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drag & Drop Kidney CT Scan Image Here</h3>
+                    <p>Supported formats: JPEG, PNG (Max file size: 8 MB)</p>
+                    <input type="file" id="kidneyImage" accept="image/jpeg, image/png" style="display: none;">
+                </div>
 
-                    <!-- Section 2: Renal Panel Biomarkers -->
-                    <div class="form-section-title">
-                        <i class="fa-solid fa-flask-vial" style="color: var(--accent-teal);"></i>
-                        Renal Biomarkers & Metabolic Blood Panel
+                <!-- Selected File Preview -->
+                <div id="filePreviewCard" class="file-preview-card">
+                    <img id="previewThumb" class="file-preview-thumb" src="" alt="Kidney CT Thumbnail">
+                    <div class="file-preview-info">
+                        <div id="previewFileName" class="file-name">kidney-ct.png</div>
+                        <div id="previewFileSize" class="file-size">1.2 MB</div>
                     </div>
-                    <div class="form-grid-3">
-                        <div class="form-group">
-                            <label for="kidney-FastingBloodSugar">Fasting Blood Sugar <span class="unit-addon">(mg/dL)</span></label>
-                            <input id="kidney-FastingBloodSugar" type="number" class="form-control" value="90" min="40" max="500" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-SerumCreatinine">Serum Creatinine <span class="unit-addon">(mg/dL)</span></label>
-                            <input id="kidney-SerumCreatinine" type="number" class="form-control" step="0.01" value="1.00" min="0.1" max="20.0" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-GFR">Glomerular Filtration Rate (eGFR) <span class="unit-addon">(mL/min)</span></label>
-                            <input id="kidney-GFR" type="number" class="form-control" step="0.1" value="90.0" min="1" max="200" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-HemoglobinLevels">Hemoglobin Level <span class="unit-addon">(g/dL)</span></label>
-                            <input id="kidney-HemoglobinLevels" type="number" class="form-control" step="0.1" value="13.5" min="2" max="25" required>
-                        </div>
-                    </div>
-
-                    <!-- Section 3: Urinalysis & Clinical History -->
-                    <div class="form-section-title">
-                        <i class="fa-solid fa-notes-medical" style="color: var(--accent-teal);"></i>
-                        Urinalysis & Family Medical History
-                    </div>
-                    <div class="form-grid-2">
-                        <div class="form-group">
-                            <label for="kidney-ProteinInUrine">Protein in Urine (Proteinuria)</label>
-                            <select id="kidney-ProteinInUrine" class="form-control">
-                                <option value="0" selected>Absent (Normal)</option>
-                                <option value="1">Present (Proteinuria Detected)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="kidney-FamilyHistoryKidneyDisease">Family History of Kidney Disease</label>
-                            <select id="kidney-FamilyHistoryKidneyDisease" class="form-control">
-                                <option value="0" selected>No</option>
-                                <option value="1">Yes</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-primary" style="margin-top: 16px;">
-                        <i class="fa-solid fa-stethoscope"></i>
-                        <span>Run AI Renal Screening</span>
+                    <button type="button" class="btn-module" onclick="document.getElementById('kidneyImage').click()" style="padding: 6px 14px; font-size: 13px;">
+                        <i class="fa-solid fa-arrows-rotate"></i> Change Image
                     </button>
-                </form>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="uploadKidneyForm()">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Analyze Kidney CT Scan</span>
+                </button>
 
                 <!-- Loading State -->
                 <div id="kidneyLoading" class="loading-box">
                     <div class="spinner"></div>
-                    <h3>Evaluating Renal Biomarkers...</h3>
-                    <p style="color: var(--neutral-500); font-size: 14px;">Analyzing filtration parameters, creatinine levels, and metabolic indicators.</p>
+                    <h3>Processing Kidney CT Scan...</h3>
+                    <p style="color: var(--neutral-500); font-size: 14px;">Running deep neural network inference on renal parenchyma and lesion features.</p>
                 </div>
             </div>
 

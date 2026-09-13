@@ -201,51 +201,109 @@ function prefillDiseaseForms() {
 // 4. SCREENING INFERENCE HANDLERS
 // ---------------------------------------------------------
 
-// --- HEART DISEASE ---
-async function uploadHeartForm() {
-    const fields = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal"];
-    const payload = {};
-    for (const f of fields) {
-        const el = document.getElementById('heart-' + f);
-        if (!el) continue;
-        payload[f] = el.type === 'number' ? Number(el.value) : (isNaN(Number(el.value)) ? el.value : Number(el.value));
+// --- HEART DISEASE (ECG) ---
+function initHeartUpload() {
+    const fileInput = document.getElementById('heartImage');
+    const dropzone = document.getElementById('uploadDropzone');
+    const previewCard = document.getElementById('filePreviewCard');
+    const previewThumb = document.getElementById('previewThumb');
+    const fileNameEl = document.getElementById('previewFileName');
+    const fileSizeEl = document.getElementById('previewFileSize');
+
+    if (!fileInput) return;
+
+    if (dropzone) {
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
     }
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            handleFileSelect(fileInput.files[0]);
+        }
+    });
+
+    function handleFileSelect(file) {
+        if (!file) return;
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileSizeEl) fileSizeEl.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (previewThumb) previewThumb.src = e.target.result;
+                if (previewCard) previewCard.classList.add('show');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+}
+
+async function uploadHeartForm() {
+    const fileInput = document.getElementById('heartImage');
+    const resultBox = document.getElementById('heartResult');
+    const loadingBox = document.getElementById('heartLoading');
+
+    if (!fileInput || !fileInput.files.length) {
+        alert('Please choose an ECG image (JPEG or PNG) to begin screening.');
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append('file', file);
 
     const patient = getPatientProfile();
     if (patient) {
-        payload.patient = {
-            name: patient.name,
-            age: patient.age,
-            gender: patient.gender
-        };
+        if (patient.name) formData.append('patient_name', patient.name);
+        if (patient.age) formData.append('patient_age', patient.age);
+        if (patient.gender) formData.append('patient_gender', patient.gender);
     }
 
-    const resultBox = document.getElementById('heartResult');
-    const loadingBox = document.getElementById('heartLoading');
     if (loadingBox) loadingBox.classList.add('show');
     if (resultBox) resultBox.innerHTML = '';
 
     try {
-        const res = await fetch(API_BASE + '/predict/heart', {
+        const response = await fetch(API_BASE + '/predict/heart', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
+            body: formData,
         });
-        const data = await res.json();
+        const data = await response.json();
         if (loadingBox) loadingBox.classList.remove('show');
 
-        if (!res.ok) throw new Error(data.detail || 'Prediction failed');
+        if (!response.ok) {
+            resultBox.innerHTML = `
+                <div class="emergency-card">
+                    <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Analysis Failed</div>
+                    <p>${data.detail || 'The ECG image could not be processed.'}</p>
+                </div>
+            `;
+            return;
+        }
+
         if (data.report) {
             renderReport(data.report, resultBox);
             saveReportToHistory(data.report);
             resultBox.scrollIntoView({ behavior: 'smooth' });
         }
-    } catch (err) {
+    } catch (error) {
         if (loadingBox) loadingBox.classList.remove('show');
         resultBox.innerHTML = `
             <div class="emergency-card">
-                <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Screening Request Error</div>
-                <p>${err.message || 'Unable to connect to AI screening backend service.'}</p>
+                <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Connection Error</div>
+                <p>Could not connect to the cardiovascular AI prediction service. Please ensure the backend server is running.</p>
             </div>
         `;
     }
@@ -359,51 +417,325 @@ async function uploadXray() {
     }
 }
 
-// --- KIDNEY DISEASE ---
-async function uploadKidneyForm() {
-    const fields = ["Age", "Gender", "BMI", "Smoking", "SystolicBP", "DiastolicBP", "FastingBloodSugar", "SerumCreatinine", "GFR", "ProteinInUrine", "HemoglobinLevels", "FamilyHistoryKidneyDisease"];
-    const payload = {};
-    for (const f of fields) {
-        const el = document.getElementById('kidney-' + f);
-        if (!el) continue;
-        payload[f] = el.type === 'number' ? Number(el.value) : (isNaN(Number(el.value)) ? el.value : Number(el.value));
+// --- KIDNEY DISEASE (CT SCAN) ---
+function initKidneyUpload() {
+    const fileInput = document.getElementById('kidneyImage');
+    const dropzone = document.getElementById('uploadDropzone');
+    const previewCard = document.getElementById('filePreviewCard');
+    const previewThumb = document.getElementById('previewThumb');
+    const fileNameEl = document.getElementById('previewFileName');
+    const fileSizeEl = document.getElementById('previewFileSize');
+
+    if (!fileInput) return;
+
+    if (dropzone) {
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
     }
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            handleFileSelect(fileInput.files[0]);
+        }
+    });
+
+    function handleFileSelect(file) {
+        if (!file) return;
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileSizeEl) fileSizeEl.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (previewThumb) previewThumb.src = e.target.result;
+                if (previewCard) previewCard.classList.add('show');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+}
+
+async function uploadKidneyForm() {
+    const fileInput = document.getElementById('kidneyImage');
+    const resultBox = document.getElementById('kidneyResult');
+    const loadingBox = document.getElementById('kidneyLoading');
+
+    if (!fileInput || !fileInput.files.length) {
+        alert('Please choose a Kidney CT Scan image (JPEG or PNG) to begin screening.');
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append('file', file);
 
     const patient = getPatientProfile();
     if (patient) {
-        payload.patient = {
-            name: patient.name,
-            age: patient.age,
-            gender: patient.gender
-        };
+        if (patient.name) formData.append('patient_name', patient.name);
+        if (patient.age) formData.append('patient_age', patient.age);
+        if (patient.gender) formData.append('patient_gender', patient.gender);
     }
 
-    const resultBox = document.getElementById('kidneyResult');
-    const loadingBox = document.getElementById('kidneyLoading');
     if (loadingBox) loadingBox.classList.add('show');
     if (resultBox) resultBox.innerHTML = '';
 
     try {
-        const res = await fetch(API_BASE + '/predict/kidney', {
+        const response = await fetch(API_BASE + '/predict/kidney', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
+            body: formData,
         });
-        const data = await res.json();
+        const data = await response.json();
         if (loadingBox) loadingBox.classList.remove('show');
 
-        if (!res.ok) throw new Error(data.detail || 'Prediction failed');
+        if (!response.ok) {
+            resultBox.innerHTML = `
+                <div class="emergency-card">
+                    <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Analysis Failed</div>
+                    <p>${data.detail || 'The Kidney CT scan could not be processed.'}</p>
+                </div>
+            `;
+            return;
+        }
+
         if (data.report) {
             renderReport(data.report, resultBox);
             saveReportToHistory(data.report);
             resultBox.scrollIntoView({ behavior: 'smooth' });
         }
-    } catch (err) {
+    } catch (error) {
         if (loadingBox) loadingBox.classList.remove('show');
         resultBox.innerHTML = `
             <div class="emergency-card">
-                <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Screening Request Error</div>
-                <p>${err.message || 'Unable to connect to AI screening backend service.'}</p>
+                <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Connection Error</div>
+                <p>Could not connect to the renal AI prediction service. Please ensure the backend server is running.</p>
+            </div>
+        `;
+    }
+}
+
+// --- BRAIN DISEASE (MRI SCAN) ---
+function initBrainUpload() {
+    const fileInput = document.getElementById('brainImage');
+    const dropzone = document.getElementById('uploadDropzone');
+    const previewCard = document.getElementById('filePreviewCard');
+    const previewThumb = document.getElementById('previewThumb');
+    const fileNameEl = document.getElementById('previewFileName');
+    const fileSizeEl = document.getElementById('previewFileSize');
+
+    if (!fileInput) return;
+
+    if (dropzone) {
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+    }
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            handleFileSelect(fileInput.files[0]);
+        }
+    });
+
+    function handleFileSelect(file) {
+        if (!file) return;
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileSizeEl) fileSizeEl.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (previewThumb) previewThumb.src = e.target.result;
+                if (previewCard) previewCard.classList.add('show');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+}
+
+async function uploadBrainForm() {
+    const fileInput = document.getElementById('brainImage');
+    const resultBox = document.getElementById('brainResult');
+    const loadingBox = document.getElementById('brainLoading');
+
+    if (!fileInput || !fileInput.files.length) {
+        alert('Please choose a Brain MRI Scan image (JPEG or PNG) to begin screening.');
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const patient = getPatientProfile();
+    if (patient) {
+        if (patient.name) formData.append('patient_name', patient.name);
+        if (patient.age) formData.append('patient_age', patient.age);
+        if (patient.gender) formData.append('patient_gender', patient.gender);
+    }
+
+    if (loadingBox) loadingBox.classList.add('show');
+    if (resultBox) resultBox.innerHTML = '';
+
+    try {
+        const response = await fetch(API_BASE + '/predict/brain', {
+            method: 'POST',
+            body: formData,
+        });
+        const data = await response.json();
+        if (loadingBox) loadingBox.classList.remove('show');
+
+        if (!response.ok) {
+            resultBox.innerHTML = `
+                <div class="emergency-card">
+                    <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Analysis Failed</div>
+                    <p>${data.detail || 'The Brain MRI scan could not be processed.'}</p>
+                </div>
+            `;
+            return;
+        }
+
+        if (data.report) {
+            renderReport(data.report, resultBox);
+            saveReportToHistory(data.report);
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    } catch (error) {
+        if (loadingBox) loadingBox.classList.remove('show');
+        resultBox.innerHTML = `
+            <div class="emergency-card">
+                <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Connection Error</div>
+                <p>Could not connect to the brain MRI AI prediction service. Please ensure the backend server is running.</p>
+            </div>
+        `;
+    }
+}
+
+// --- LIVER DISEASE (CT SCAN) ---
+function initLiverUpload() {
+    const fileInput = document.getElementById('liverImage');
+    const dropzone = document.getElementById('uploadDropzone');
+    const previewCard = document.getElementById('filePreviewCard');
+    const previewThumb = document.getElementById('previewThumb');
+    const fileNameEl = document.getElementById('previewFileName');
+    const fileSizeEl = document.getElementById('previewFileSize');
+
+    if (!fileInput) return;
+
+    if (dropzone) {
+        dropzone.addEventListener('click', () => fileInput.click());
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+    }
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            handleFileSelect(fileInput.files[0]);
+        }
+    });
+
+    function handleFileSelect(file) {
+        if (!file) return;
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (fileSizeEl) fileSizeEl.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+        if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (previewThumb) previewThumb.src = e.target.result;
+                if (previewCard) previewCard.classList.add('show');
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+}
+
+async function uploadLiverForm() {
+    const fileInput = document.getElementById('liverImage');
+    const resultBox = document.getElementById('liverResult');
+    const loadingBox = document.getElementById('liverLoading');
+
+    if (!fileInput || !fileInput.files.length) {
+        alert('Please choose a Liver CT Scan image (JPEG or PNG) to begin screening.');
+        return;
+    }
+
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const patient = getPatientProfile();
+    if (patient) {
+        if (patient.name) formData.append('patient_name', patient.name);
+        if (patient.age) formData.append('patient_age', patient.age);
+        if (patient.gender) formData.append('patient_gender', patient.gender);
+    }
+
+    if (loadingBox) loadingBox.classList.add('show');
+    if (resultBox) resultBox.innerHTML = '';
+
+    try {
+        const response = await fetch(API_BASE + '/predict/liver', {
+            method: 'POST',
+            body: formData,
+        });
+        const data = await response.json();
+        if (loadingBox) loadingBox.classList.remove('show');
+
+        if (!response.ok) {
+            resultBox.innerHTML = `
+                <div class="emergency-card">
+                    <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Analysis Failed</div>
+                    <p>${data.detail || 'The Liver CT scan could not be processed.'}</p>
+                </div>
+            `;
+            return;
+        }
+
+        if (data.report) {
+            renderReport(data.report, resultBox);
+            saveReportToHistory(data.report);
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+    } catch (error) {
+        if (loadingBox) loadingBox.classList.remove('show');
+        resultBox.innerHTML = `
+            <div class="emergency-card">
+                <div class="report-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Connection Error</div>
+                <p>Could not connect to the liver CT AI prediction service. Please ensure the backend server is running.</p>
             </div>
         `;
     }
@@ -818,6 +1150,10 @@ document.addEventListener('DOMContentLoaded', () => {
     updatePatientBadges();
     initOnboarding();
     prefillDiseaseForms();
+    initHeartUpload();
+    initKidneyUpload();
     initPneumoniaUpload();
+    initBrainUpload();
+    initLiverUpload();
     loadHistoryTable();
 });

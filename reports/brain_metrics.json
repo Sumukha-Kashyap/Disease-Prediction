@@ -1,0 +1,92 @@
+{
+  "dataset_root": "datasets\\brain_images",
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "train_counts": {
+    "glioma": 1190,
+    "meningioma": 1190,
+    "notumor": 1190,
+    "pituitary": 1190
+  },
+  "image_size": 224,
+  "architecture": "efficientnet",
+  "history": {
+    "accuracy": [
+      0.7157562971115112,
+      0.8258403539657593,
+      0.8491596579551697
+    ],
+    "loss": [
+      0.7435623407363892,
+      0.49828553199768066,
+      0.42946451902389526
+    ],
+    "val_accuracy": [
+      0.738095223903656,
+      0.788095235824585,
+      0.8047618865966797
+    ],
+    "val_loss": [
+      0.6356087923049927,
+      0.5301001071929932,
+      0.4918191730976105
+    ]
+  },
+  "test": {
+    "accuracy": 0.7462,
+    "macro_f1": 0.7285,
+    "weighted_f1": 0.7285,
+    "per_class": {
+      "glioma": {
+        "precision": 0.888,
+        "recall": 0.555,
+        "f1_score": 0.6831
+      },
+      "meningioma": {
+        "precision": 0.7563,
+        "recall": 0.45,
+        "f1_score": 0.5643
+      },
+      "notumor": {
+        "precision": 0.8212,
+        "recall": 0.9875,
+        "f1_score": 0.8967
+      },
+      "pituitary": {
+        "precision": 0.6292,
+        "recall": 0.9925,
+        "f1_score": 0.7701
+      }
+    },
+    "confusion_matrix": [
+      [
+        222,
+        54,
+        41,
+        83
+      ],
+      [
+        26,
+        180,
+        45,
+        149
+      ],
+      [
+        1,
+        2,
+        395,
+        2
+      ],
+      [
+        1,
+        2,
+        0,
+        397
+      ]
+    ]
+  }
+}

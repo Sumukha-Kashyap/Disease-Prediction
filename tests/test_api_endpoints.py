@@ -16,6 +16,8 @@ def test_health_endpoint():
     assert data["models"]["heart"] is True
     assert data["models"]["pneumonia"] is True
     assert data["models"]["kidney"] is True
+    assert data["models"]["brain"] is True
+    assert data["models"]["liver"] is True
 
 
 def test_metadata_endpoints():
@@ -27,65 +29,59 @@ def test_metadata_endpoints():
     assert r2.status_code == 200
     assert "fields" in r2.json()
 
+    r3 = client.get("/api/metadata/brain-fields")
+    assert r3.status_code == 200
+    assert r3.json()["modality"] == "Brain MRI Scan Image"
+
+    r4 = client.get("/api/metadata/liver-fields")
+    assert r4.status_code == 200
+    assert r4.json()["modality"] == "Hepatic CT Scan Image"
+
 
 def test_heart_prediction_api():
-    payload = {
-        "age": 62,
-        "sex": 1,
-        "cp": 2,
-        "trestbps": 140,
-        "chol": 260,
-        "fbs": 0,
-        "restecg": 1,
-        "thalach": 145,
-        "exang": 1,
-        "oldpeak": 2.0,
-        "slope": 2,
-        "ca": 2,
-        "thal": 3,
-        "patient": {
-            "name": "Sumukha Kashyap",
-            "age": 62,
-            "gender": "Male"
-        }
+    img = Image.fromarray((np.random.rand(128, 128, 3) * 255).astype(np.uint8))
+    buf = BytesIO()
+    img.save(buf, format="PNG")
+    buf.seek(0)
+
+    files = {"file": ("test_ecg.png", buf, "image/png")}
+    data = {
+        "patient_name": "Sumukha Kashyap",
+        "patient_age": 62,
+        "patient_gender": "Male",
     }
-    response = client.post("/api/predict/heart", json=payload)
+    response = client.post("/api/predict/heart", files=files, data=data)
     assert response.status_code == 200
-    data = response.json()
-    assert data["success"] is True
-    assert data["disease"] == "Heart Disease"
-    assert "report" in data
-    assert data["report"]["patient"]["name"] == "Sumukha Kashyap"
-    assert data["report"]["patient"]["age"] == "62 years"
-    assert data["report"]["patient"]["gender"] == "Male"
+    res = response.json()
+    assert res["success"] is True
+    assert res["disease"] == "Heart Disease"
+    assert "report" in res
+    assert res["report"]["patient"]["name"] == "Sumukha Kashyap"
+    assert res["report"]["patient"]["age"] == "62 years"
+    assert res["report"]["patient"]["gender"] == "Male"
 
 
 def test_kidney_prediction_api():
-    payload = {
-        "Age": 55,
-        "Gender": 0,
-        "BMI": 27.2,
-        "Smoking": 0,
-        "SystolicBP": 130,
-        "DiastolicBP": 85,
-        "FastingBloodSugar": 95,
-        "SerumCreatinine": 1.1,
-        "GFR": 80.0,
-        "ProteinInUrine": 0,
-        "HemoglobinLevels": 13.0,
-        "FamilyHistoryKidneyDisease": 0,
-        "patient": {
-            "name": "Sarah Connor",
-            "age": 55,
-            "gender": "Female"
-        }
+    img = Image.fromarray((np.random.rand(128, 128, 3) * 255).astype(np.uint8))
+    buf = BytesIO()
+    img.save(buf, format="PNG")
+    buf.seek(0)
+
+    files = {"file": ("test_kidney.png", buf, "image/png")}
+    data = {
+        "patient_name": "Sarah Connor",
+        "patient_age": 55,
+        "patient_gender": "Female",
     }
-    response = client.post("/api/predict/kidney", json=payload)
+    response = client.post("/api/predict/kidney", files=files, data=data)
     assert response.status_code == 200
-    data = response.json()
-    assert data["success"] is True
-    assert data["disease"] == "Kidney Disease"
-    assert data["report"]["patient"]["name"] == "Sarah Connor"
+    res = response.json()
+    assert res["success"] is True
+    assert res["disease"] == "Kidney Disease"
+    assert "report" in res
+    assert res["report"]["patient"]["name"] == "Sarah Connor"
+    assert res["report"]["patient"]["age"] == "55 years"
+    assert res["report"]["patient"]["gender"] == "Female"
 
 
 def test_pneumonia_prediction_api():
@@ -108,3 +104,51 @@ def test_pneumonia_prediction_api():
     assert res["report"]["patient"]["name"] == "Sumukha Kashyap"
     assert res["report"]["patient"]["age"] == "25 years"
     assert res["report"]["patient"]["gender"] == "Male"
+
+
+def test_brain_prediction_api():
+    img = Image.fromarray((np.random.rand(128, 128, 3) * 255).astype(np.uint8))
+    buf = BytesIO()
+    img.save(buf, format="PNG")
+    buf.seek(0)
+
+    files = {"file": ("test_brain.png", buf, "image/png")}
+    data = {
+        "patient_name": "Alex Mercer",
+        "patient_age": 42,
+        "patient_gender": "Male",
+    }
+    response = client.post("/api/predict/brain", files=files, data=data)
+    assert response.status_code == 200
+    res = response.json()
+    assert res["success"] is True
+    assert res["disease"] == "Brain Disease"
+    assert "report" in res
+    assert res["report"]["patient"]["name"] == "Alex Mercer"
+    assert res["report"]["patient"]["age"] == "42 years"
+    assert res["report"]["patient"]["gender"] == "Male"
+    assert res["predicted_class"] in ["glioma", "meningioma", "notumor", "pituitary"]
+
+
+def test_liver_prediction_api():
+    img = Image.fromarray((np.random.rand(128, 128, 3) * 255).astype(np.uint8))
+    buf = BytesIO()
+    img.save(buf, format="PNG")
+    buf.seek(0)
+
+    files = {"file": ("test_liver.png", buf, "image/png")}
+    data = {
+        "patient_name": "Elena Fisher",
+        "patient_age": 38,
+        "patient_gender": "Female",
+    }
+    response = client.post("/api/predict/liver", files=files, data=data)
+    assert response.status_code == 200
+    res = response.json()
+    assert res["success"] is True
+    assert res["disease"] == "Liver Disease"
+    assert "report" in res
+    assert res["report"]["patient"]["name"] == "Elena Fisher"
+    assert res["report"]["patient"]["age"] == "38 years"
+    assert res["report"]["patient"]["gender"] == "Female"
+    assert res["predicted_class"] in ["Healthy", "Hepatic_Steatosis"]

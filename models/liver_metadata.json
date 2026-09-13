@@ -1,0 +1,11 @@
+{
+  "class_names": [
+    "Healthy",
+    "Hepatic_Steatosis"
+  ],
+  "num_classes": 2,
+  "image_size": 224,
+  "architecture": "efficientnet",
+  "input_scale": "raw_0_255_rgb",
+  "approach": "multiclass_softmax"
+}
