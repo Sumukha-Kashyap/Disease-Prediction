@@ -1,0 +1,13 @@
+{
+  "image_size": 224,
+  "architecture": "efficientnet",
+  "class_names": [
+    "Cyst",
+    "Normal",
+    "Stone",
+    "Tumor"
+  ],
+  "num_classes": 4,
+  "input_scale": "raw_0_255_rgb",
+  "approach": "multiclass_softmax"
+}

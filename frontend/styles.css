@@ -617,6 +617,16 @@ button {
     color: var(--accent-teal);
 }
 
+.module-card.brain .module-icon-wrap {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.module-card.liver .module-icon-wrap {
+    background: #fef3c7;
+    color: #b45309;
+}
+
 .module-card h3 {
     font-size: 20px;
     color: var(--neutral-900);

@@ -1,3 +1,4 @@
+# Retained for legacy tabular pipeline reference — not used by the image-based route.
 from __future__ import annotations
 
 from typing import Optional

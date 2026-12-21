@@ -7,7 +7,7 @@ def test_diseases_file_exists_and_valid():
     assert path.exists()
     data = json.loads(path.read_text(encoding="utf-8"))
 
-    required_diseases = ["Pneumonia", "Heart Disease", "Kidney Disease"]
+    required_diseases = ["Pneumonia", "Heart Disease", "Kidney Disease", "Brain Disease", "Liver Disease"]
     required_fields = [
         "name",
         "plain_title",

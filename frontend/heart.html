@@ -49,6 +49,18 @@
                 </a>
             </li>
             <li>
+                <a href="brain.html" class="nav-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Brain Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="liver.html" class="nav-item">
+                    <i class="fa-solid fa-capsules"></i>
+                    <span>Liver Disease</span>
+                </a>
+            </li>
+            <li>
                 <a href="index.html" class="nav-item">
                     <i class="fa-solid fa-user-pen"></i>
                     <span>Patient Profile</span>
@@ -93,126 +105,42 @@
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
                         <div class="screening-intro-title">
-                            <h1>Cardiovascular Health AI Screening</h1>
-                            <p>Enter the patient's cardiovascular parameters and clinical measurements for AI-assisted risk evaluation.</p>
+                            <h1>Electrocardiogram (ECG) Heart Disease AI Screening</h1>
+                            <p>Upload a standard 12-lead ECG rhythm recording or lead strip image for AI-assisted cardiovascular screening and anomaly detection.</p>
                         </div>
                     </div>
                 </div>
 
-                <form id="heartForm" onsubmit="event.preventDefault(); uploadHeartForm();">
-                    <!-- Section 1: Demographics & Resting Vitals -->
-                    <div class="form-section-title">
-                        <i class="fa-solid fa-user-doctor" style="color: var(--primary-600);"></i>
-                        Demographics & Baseline Resting Measurements
-                    </div>
-                    <div class="form-grid-3">
-                        <div class="form-group">
-                            <label for="heart-age">Age <span class="unit-addon">(years)</span></label>
-                            <input id="heart-age" type="number" class="form-control" value="58" min="1" max="120" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-sex">Sex / Biological Gender</label>
-                            <select id="heart-sex" class="form-control">
-                                <option value="1">Male</option>
-                                <option value="0">Female</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-trestbps">Resting Blood Pressure <span class="unit-addon">(mm Hg)</span></label>
-                            <input id="heart-trestbps" type="number" class="form-control" value="140" min="70" max="250" required>
-                        </div>
-                    </div>
+                <!-- Drag and drop zone -->
+                <div id="uploadDropzone" class="upload-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drag & Drop ECG Image Here</h3>
+                    <p>Supported formats: JPEG, PNG (Max file size: 8 MB)</p>
+                    <input type="file" id="heartImage" accept="image/jpeg, image/png" style="display: none;">
+                </div>
 
-                    <!-- Section 2: Metabolic & Lipid Biomarkers -->
-                    <div class="form-section-title">
-                        <i class="fa-solid fa-flask" style="color: var(--primary-600);"></i>
-                        Lipid Panel & Metabolic Biomarkers
+                <!-- Selected File Preview -->
+                <div id="filePreviewCard" class="file-preview-card">
+                    <img id="previewThumb" class="file-preview-thumb" src="" alt="ECG Thumbnail">
+                    <div class="file-preview-info">
+                        <div id="previewFileName" class="file-name">ecg-recording.png</div>
+                        <div id="previewFileSize" class="file-size">1.2 MB</div>
                     </div>
-                    <div class="form-grid-3">
-                        <div class="form-group">
-                            <label for="heart-chol">Serum Cholesterol <span class="unit-addon">(mg/dL)</span></label>
-                            <input id="heart-chol" type="number" class="form-control" value="240" min="80" max="700" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-fbs">Fasting Blood Sugar</label>
-                            <select id="heart-fbs" class="form-control">
-                                <option value="0">Normal (≤ 120 mg/dL)</option>
-                                <option value="1">Elevated (> 120 mg/dL)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-restecg">Resting Electrocardiogram (ECG)</label>
-                            <select id="heart-restecg" class="form-control">
-                                <option value="0">Normal</option>
-                                <option value="1" selected>ST-T Wave Abnormality</option>
-                                <option value="2">Left Ventricular Hypertrophy</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Section 3: Exercise Stress & Perfusion Indicators -->
-                    <div class="form-section-title">
-                        <i class="fa-solid fa-gauge-high" style="color: var(--primary-600);"></i>
-                        Cardiac Stress & Perfusion Assessment
-                    </div>
-                    <div class="form-grid-3">
-                        <div class="form-group">
-                            <label for="heart-cp">Chest Pain Type</label>
-                            <select id="heart-cp" class="form-control">
-                                <option value="0">Typical Angina</option>
-                                <option value="1" selected>Atypical Angina</option>
-                                <option value="2">Non-Anginal Pain</option>
-                                <option value="3">Asymptomatic</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-thalach">Maximum Heart Rate <span class="unit-addon">(bpm)</span></label>
-                            <input id="heart-thalach" type="number" class="form-control" value="150" min="60" max="250" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-exang">Exercise-Induced Angina</label>
-                            <select id="heart-exang" class="form-control">
-                                <option value="0" selected>No</option>
-                                <option value="1">Yes</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-oldpeak">ST Depression (Oldpeak) <span class="unit-addon">(mm)</span></label>
-                            <input id="heart-oldpeak" type="number" class="form-control" step="0.1" value="1.0" min="0" max="10" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-slope">Peak Exercise ST Slope</label>
-                            <select id="heart-slope" class="form-control">
-                                <option value="0">Upsloping</option>
-                                <option value="1" selected>Flat</option>
-                                <option value="2">Downsloping</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-ca">Major Fluoroscopy Vessels Colored <span class="unit-addon">(0–4)</span></label>
-                            <input id="heart-ca" type="number" class="form-control" value="0" min="0" max="4" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="heart-thal">Thalassemia Perfusion</label>
-                            <select id="heart-thal" class="form-control">
-                                <option value="1">Normal Blood Flow</option>
-                                <option value="2" selected>Fixed Defect</option>
-                                <option value="3">Reversible Defect</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-primary" style="margin-top: 16px;">
-                        <i class="fa-solid fa-heart-pulse"></i>
-                        <span>Run AI Cardiovascular Screening</span>
+                    <button type="button" class="btn-module" onclick="document.getElementById('heartImage').click()" style="padding: 6px 14px; font-size: 13px;">
+                        <i class="fa-solid fa-arrows-rotate"></i> Change Image
                     </button>
-                </form>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="uploadHeartForm()">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>Analyze Electrocardiogram</span>
+                </button>
 
                 <!-- Loading State -->
                 <div id="heartLoading" class="loading-box">
                     <div class="spinner"></div>
-                    <h3>Evaluating Cardiovascular Parameters...</h3>
-                    <p style="color: var(--neutral-500); font-size: 14px;">Analyzing multi-feature clinical metrics and calculating risk probability.</p>
+                    <h3>Processing ECG Recording...</h3>
+                    <p style="color: var(--neutral-500); font-size: 14px;">Running deep neural network inference on myocardial and cardiac rhythm patterns.</p>
                 </div>
             </div>
 

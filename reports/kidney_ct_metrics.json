@@ -1,0 +1,88 @@
+{
+  "dataset_root": "datasets\\kidney_ct_images",
+  "class_names": [
+    "Cyst",
+    "Normal",
+    "Stone",
+    "Tumor"
+  ],
+  "train_counts": {
+    "Cyst": 2596,
+    "Normal": 3553,
+    "Stone": 963,
+    "Tumor": 1598
+  },
+  "image_size": 224,
+  "architecture": "efficientnet",
+  "history": {
+    "accuracy": [
+      0.5797933340072632,
+      0.7335246801376343
+    ],
+    "loss": [
+      1.026182770729065,
+      0.7253382802009583
+    ],
+    "val_accuracy": [
+      0.6632707715034485,
+      0.6761394143104553
+    ],
+    "val_loss": [
+      0.7802659869194031,
+      0.7097285985946655
+    ]
+  },
+  "test": {
+    "accuracy": 0.674,
+    "macro_f1": 0.631,
+    "weighted_f1": 0.6886,
+    "per_class": {
+      "Cyst": {
+        "precision": 0.7755,
+        "recall": 0.8869,
+        "f1_score": 0.8275
+      },
+      "Normal": {
+        "precision": 0.9132,
+        "recall": 0.6068,
+        "f1_score": 0.7291
+      },
+      "Stone": {
+        "precision": 0.3056,
+        "recall": 0.8462,
+        "f1_score": 0.449
+      },
+      "Tumor": {
+        "precision": 0.8477,
+        "recall": 0.3732,
+        "f1_score": 0.5182
+      }
+    },
+    "confusion_matrix": [
+      [
+        494,
+        0,
+        63,
+        0
+      ],
+      [
+        16,
+        463,
+        261,
+        23
+      ],
+      [
+        28,
+        4,
+        176,
+        0
+      ],
+      [
+        99,
+        40,
+        76,
+        128
+      ]
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Disease AI Screening | MediVision AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="app-sidebar">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <div class="brand-title">MediVision</div>
+                <div class="brand-subtitle">AI Health Screening</div>
+            </div>
+        </div>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-house-medical"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="heart.html" class="nav-item">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>Heart Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="pneumonia.html" class="nav-item">
+                    <i class="fa-solid fa-lungs"></i>
+                    <span>Pneumonia X-Ray</span>
+                </a>
+            </li>
+            <li>
+                <a href="kidney.html" class="nav-item">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Kidney Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="brain.html" class="nav-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Brain Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="liver.html" class="nav-item active">
+                    <i class="fa-solid fa-capsules"></i>
+                    <span>Liver Disease</span>
+                </a>
+            </li>
+            <li>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <span>Patient Profile</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div>MediVision Decision Support</div>
+            <div style="font-size: 10px; margin-top: 4px; opacity: 0.7;">Hepatology Module</div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-breadcrumb">
+                <a href="dashboard.html">Dashboard</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                <span class="current">Hepatic & Liver CT Screening</span>
+            </div>
+
+            <div class="patient-badge-bar">
+                <div class="active-patient-chip">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <div>
+                        <strong>Patient:</strong> <span class="patient-name">Guest Patient</span>
+                        <span class="patient-meta" style="color: var(--neutral-500); font-size: 12px; margin-left: 4px;"></span>
+                    </div>
+                    <button class="chip-action-btn" onclick="editPatientProfile()">Change</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <div class="content-container">
+            <div class="screening-card">
+                <div class="screening-intro">
+                    <div class="screening-intro-left">
+                        <div class="screening-intro-icon" style="background: #fef3c7; color: #b45309;">
+                            <i class="fa-solid fa-capsules"></i>
+                        </div>
+                        <div class="screening-intro-title">
+                            <h1>Hepatic Computed Tomography (CT) AI Screening</h1>
+                            <p>Upload an abdominal or liver CT scan cross-sectional image for AI-assisted hepatic steatosis (fatty liver) and tissue abnormality screening.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drag and drop zone -->
+                <div id="uploadDropzone" class="upload-dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drag & Drop Liver CT Scan Image Here</h3>
+                    <p>Supported formats: JPEG, PNG (Max file size: 8 MB)</p>
+                    <input type="file" id="liverImage" accept="image/jpeg, image/png" style="display: none;">
+                </div>
+
+                <!-- Selected File Preview -->
+                <div id="filePreviewCard" class="file-preview-card">
+                    <img id="previewThumb" class="file-preview-thumb" src="" alt="Liver CT Thumbnail">
+                    <div class="file-preview-info">
+                        <div id="previewFileName" class="file-name">liver-ct.png</div>
+                        <div id="previewFileSize" class="file-size">1.2 MB</div>
+                    </div>
+                    <button type="button" class="btn-module" onclick="document.getElementById('liverImage').click()" style="padding: 6px 14px; font-size: 13px;">
+                        <i class="fa-solid fa-arrows-rotate"></i> Change Image
+                    </button>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="uploadLiverForm()">
+                    <i class="fa-solid fa-capsules"></i>
+                    <span>Analyze Liver CT Scan</span>
+                </button>
+
+                <!-- Loading State -->
+                <div id="liverLoading" class="loading-box">
+                    <div class="spinner"></div>
+                    <h3>Processing Liver CT Scan...</h3>
+                    <p style="color: var(--neutral-500); font-size: 14px;">Running deep convolutional neural network inference on hepatic tissue density patterns.</p>
+                </div>
+            </div>
+
+            <!-- Complete Human-Readable Report Output -->
+            <div id="liverResult"></div>
+        </div>
+    </main>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
