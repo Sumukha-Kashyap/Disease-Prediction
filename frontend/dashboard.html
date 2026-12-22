@@ -204,7 +204,37 @@
                     </a>
                 </div>
             </div>
+<!-- Prediction History -->
+            <div class="section-header" style="margin-top: 40px;">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Prediction History</h2>
+                <p>View your previously generated AI screening reports.</p>
+            </div>
 
+            <div class="report-section" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Patient Name</th>
+                            <th>Disease Module</th>
+                            <th>Prediction Result</th>
+                            <th>Probability</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 25px;">
+                                Loading prediction history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Previously Generated Report -->
+            <div id="historyReportContainer" style="margin-top: 25px;"></div>
+            
             <!-- Assistant & Protocol Notes -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
                 <div class="report-section" style="margin-bottom: 0;">
